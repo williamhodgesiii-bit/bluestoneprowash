@@ -213,6 +213,22 @@ export function serviceNode(base: string, s: Service): JsonLdNode {
     category: "Exterior cleaning",
     provider: { "@id": BUSINESS_ID(base) },
     areaServed: serviceAreas.map((city) => ({ "@type": "City", name: city })),
+    ...(s.plans && {
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: s.plans.title,
+        itemListElement: [
+          ...s.plans.plans.map((p) => ({
+            "@type": "Offer",
+            name: `${p.name} ${s.name.toLowerCase()} plan`,
+            description: `${p.cadence} (${p.visitsPerYear} visits a year): ${p.includes.join(", ")}. ${s.plans!.terms.join(". ")}.`,
+          })),
+          ...(s.plans.addOn
+            ? [{ "@type": "Offer", name: s.plans.addOn.name, description: s.plans.addOn.detail }]
+            : []),
+        ],
+      },
+    }),
   };
 }
 

@@ -82,6 +82,25 @@ export const navLinks: NavLink[] = [
 
 export type Faq = { q: string; a: string };
 
+export type ServicePlan = {
+  name: string; // "Quarterly"
+  cadence: string; // "Four times a year"
+  visitsPerYear: number;
+  includes: string[];
+};
+
+// Recurring plans for a service. Rendered as their own section on the
+// service's page, and emitted as an OfferCatalog in its structured data and in
+// /llms.txt, so the details only ever live here.
+export type ServicePlans = {
+  title: string;
+  intro: string;
+  plans: ServicePlan[];
+  addOn?: { name: string; detail: string };
+  // How billing and scheduling work, shown under the plans.
+  terms: string[];
+};
+
 export type Service = {
   id: string;
   name: string;
@@ -95,6 +114,7 @@ export type Service = {
   // Service-specific questions, shown on the service's own page and emitted as
   // FAQPage structured data + in /llms.txt. Keep answers plain and specific.
   faqs: Faq[];
+  plans?: ServicePlans;
 };
 
 export const services: Service[] = [
@@ -215,8 +235,8 @@ export const services: Service[] = [
     name: "Window Cleaning",
     icon: "PanelsTopLeft",
     blurb:
-      "Streak-free, spot-free exterior glass using a purified water-fed pole system — every window dries crystal clear.",
-    points: ["Exterior windows & glass doors", "Service plans available", "Spot-free pure water"],
+      "Streak-free glass, frames, and sills using purified water, plus twice-a-year and quarterly plans that keep them clear. Interior cleaning available as an add-on.",
+    points: ["Glass, frames & sills", "Bi-annual & quarterly plans", "Interior cleaning add-on"],
     surfaces: "Windows · Glass doors · Sunrooms",
     image: {
       src: "/images/service-window-cleaning.jpg",
@@ -229,7 +249,7 @@ export const services: Service[] = [
       },
       {
         q: "Do you clean the inside of the windows?",
-        a: "Not right now. We focus on the outside, since that's where the pollen, dirt, and hard water build up. The inside of most windows just doesn't get dirty the same way.",
+        a: "Yes. Interior window cleaning is an optional add-on to either of our service plans, and we recommend it once a year. The inside doesn't collect pollen, dirt, and hard water the way the outside does, so once a year is usually plenty.",
       },
       {
         q: "Do you clean screens?",
@@ -245,13 +265,41 @@ export const services: Service[] = [
       },
       {
         q: "How often should I have my windows cleaned?",
-        a: "We recommend two to four times a year. Between pollen season, storms, and hard water, windows around here get dirty faster than most people expect.",
+        a: "We recommend two to four times a year, which is why our plans come in twice-a-year and quarterly options. Between pollen season, storms, and hard water, windows around here get dirty faster than most people expect. For the inside, once a year is usually enough.",
       },
       {
         q: "Do you offer window cleaning service plans?",
-        a: "Yes. If you want your windows to stay clean all year, we can set you up on a service plan so you're not having to remember to call us. Ask when you get your quote and we'll put one together for your home.",
+        a: "Yes, two. The Bi-annual plan is two visits a year and the Quarterly plan is four. Both cover the glass, frames, and sills, and the Quarterly plan also includes unlimited touch-ups between visits. Interior cleaning can be added to either one.",
+      },
+      {
+        q: "How does billing work on a service plan?",
+        a: "You're billed after each visit is completed. We schedule all of your visits upfront, so you don't have to remember to call us.",
       },
     ],
+    plans: {
+      title: "Window cleaning service plans",
+      intro:
+        "Pick how often you want us out. Every visit is scheduled upfront, so your windows stay clear all year without you having to think about it.",
+      plans: [
+        {
+          name: "Bi-annual",
+          cadence: "Twice a year",
+          visitsPerYear: 2,
+          includes: ["Exterior glass", "Frames", "Sills"],
+        },
+        {
+          name: "Quarterly",
+          cadence: "Four times a year",
+          visitsPerYear: 4,
+          includes: ["Exterior glass", "Frames", "Sills", "Unlimited touch-ups between visits"],
+        },
+      ],
+      addOn: {
+        name: "Interior window cleaning",
+        detail: "Add it to either plan. We recommend once a year.",
+      },
+      terms: ["Billed after each visit is completed", "All visits scheduled upfront"],
+    },
   },
 ];
 

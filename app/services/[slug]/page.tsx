@@ -4,6 +4,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/ui/PageHero";
 import { QuoteBand } from "@/components/sections/QuoteBand";
 import { Faq } from "@/components/sections/Faq";
+import { ServicePlans } from "@/components/sections/ServicePlans";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -72,6 +73,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {site.phoneDisplay}
           </Button>
         </div>
+        {service.plans && (
+          <a
+            href="#plans"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:text-brand-600"
+          >
+            See our service plans
+            <Icon name="ChevronDown" className="h-4 w-4" />
+          </a>
+        )}
       </PageHero>
 
       <section className="bg-white py-10 sm:py-16">
@@ -120,6 +130,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </figure>
             )}
           </div>
+
+          {service.plans && <ServicePlans plans={service.plans} />}
 
           {/* Other services — one tidy row of links that reads the same on every
               service page, photo or not. */}

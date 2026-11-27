@@ -38,6 +38,20 @@ Bluestone Pro Wash matches the right cleaning method to every surface. Each serv
 
 ${services.map((s) => `- [${s.name}](${base}/services/${s.id}): ${s.blurb} Surfaces: ${s.surfaces}.`).join("\n")}
 
+${services
+  .filter((s) => s.plans)
+  .map((s) => {
+    const p = s.plans!;
+    return `## ${p.title}
+
+${p.intro}
+
+${p.plans.map((plan) => `- ${plan.name} plan — ${plan.cadence.toLowerCase()} (${plan.visitsPerYear} visits a year): ${plan.includes.join(", ")}.`).join("\n")}${p.addOn ? `\n- Optional add-on — ${p.addOn.name}: ${p.addOn.detail}` : ""}
+
+${p.terms.join(". ")}. Details: ${base}/services/${s.id}#plans
+`;
+  })
+  .join("\n")}
 ## Service area
 
 Serving Greater Birmingham, Alabama and surrounding communities, including: ${serviceAreas.join(", ")}. This is a mobile service that travels to the customer.

@@ -247,6 +247,13 @@ export function QuoteForm() {
                           {s.name}
                         </option>
                       ))}
+                      {services
+                        .filter((s) => s.plans)
+                        .map((s) => (
+                          <option key={`${s.id}-plan`} value={`${s.name} Service Plan`}>
+                            {s.name} Service Plan
+                          </option>
+                        ))}
                       <option value="Multiple / Not sure">Multiple / Not sure</option>
                     </select>
                   </div>
