@@ -4,14 +4,15 @@ import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../motion/Reveal";
 
 // The finished "after" side of recent jobs. Uniform 4:5 tiles keep the grid
-// tidy; tags name the service so each result is easy to place.
+// tidy; tags name the service so each result is easy to place. The tiles wrap
+// in centred rows (2 / 3 / 4 across), so a count that doesn't divide evenly
+// gives a centred last row rather than a gap.
 const shots = [
   { src: "/images/ba/driveway-after.jpg", alt: "Restored concrete driveway after pressure washing", tag: "Pressure Washing" },
   { src: "/images/ba/roof-after.jpg", alt: "Algae-free shingle roof after a soft wash", tag: "Roof Washing" },
   { src: "/images/ba/siding-after.jpg", alt: "Clean vinyl siding after a soft wash", tag: "Soft Washing" },
   { src: "/images/ba/sunroom-after.jpg", alt: "Crystal-clear sunroom glass after cleaning", tag: "Glass & Sunrooms" },
   { src: "/images/ba/fence-after.jpg", alt: "Brightened wood fence and siding after cleaning", tag: "Fence Cleaning" },
-  { src: "/images/ba/gutters-after.jpg", alt: "Brightened gutters and clean fascia", tag: "Gutter Cleaning" },
   { src: "/images/ba/concrete-after.jpg", alt: "Clean concrete pad after pressure washing", tag: "Concrete Cleaning" },
   { src: "/images/ba/windows-after.jpg", alt: "Streak-free window glass after cleaning", tag: "Window Cleaning" },
 ];
@@ -23,12 +24,16 @@ export function Gallery() {
         <SectionHeading
           kicker="Our work"
           title="The finished results"
-          intro="Real Birmingham homes we've cleaned — driveways, roofs, siding, glass, and gutters, all done in-house."
+          intro="Real Birmingham homes we've cleaned — driveways, roofs, siding, and glass, all done in-house."
         />
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
           {shots.map((s, i) => (
-            <Reveal key={s.src} delay={(i % 4) * 0.05}>
+            <Reveal
+              key={s.src}
+              delay={(i % 4) * 0.05}
+              className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
+            >
               <figure className="group relative aspect-[4/5] overflow-hidden rounded-xl ring-1 ring-black/5">
                 <Image
                   src={s.src}

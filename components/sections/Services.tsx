@@ -4,6 +4,7 @@ import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Stagger, StaggerItem } from "../motion/Reveal";
 import { services, site, type Service } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
@@ -38,6 +39,14 @@ export function ServiceCard({ service }: { service: Service }) {
   );
 }
 
+// The CTA tile stretches across whatever is left of the last grid row, so the
+// block stays a clean rectangle however many services there are (2 columns
+// from sm, 3 from lg). Literal class names so Tailwind generates them.
+const ctaSpan = cn(
+  services.length % 2 === 0 ? "sm:col-span-2" : "sm:col-span-1",
+  ["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][services.length % 3]
+);
+
 export function Services() {
   return (
     <section className="bg-white py-8 sm:py-14">
@@ -67,16 +76,17 @@ export function Services() {
           ))}
 
           {/* CTA tile sits right in the grid instead of floating beneath it */}
-          <StaggerItem className="h-full">
-            <div className="flex h-full flex-col justify-between rounded-xl bg-brand-600 p-6 text-white">
-              <div>
+          <StaggerItem className={cn("@container h-full", ctaSpan)}>
+            {/* Lays out side by side once the tile is wide enough (container query). */}
+            <div className="flex h-full flex-col justify-between rounded-xl bg-brand-600 p-6 text-white @lg:flex-row @lg:items-center @lg:gap-8 @lg:p-8">
+              <div className="@lg:max-w-md">
                 <h3 className="text-xl font-extrabold">Not sure what you need?</h3>
                 <p className="mt-2.5 text-[0.95rem] leading-relaxed text-white/85">
                   Tell us what&apos;s looking rough and we&apos;ll tell you the safe way to clean it —
                   and what it&apos;ll cost. No pressure.
                 </p>
               </div>
-              <div className="mt-5 flex flex-col gap-2.5">
+              <div className="mt-5 flex flex-col gap-2.5 @lg:mt-0 @lg:w-60 @lg:shrink-0">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-white py-3 text-sm font-bold text-brand-700 hover:bg-steel-100"

@@ -17,7 +17,7 @@ export function Hero() {
               Make it look <span className="marker">new</span> again.
             </h1>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-soft sm:mt-4 sm:text-lg">
-              Driveways, roofs, siding, windows, and gutters, washed the right way by a local crew
+              Driveways, roofs, siding, and windows, washed the right way by a local crew
               that shows up on time, picks the safe method for every surface, and cleans up before we leave.
             </p>
 

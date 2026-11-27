@@ -13,7 +13,8 @@ import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from "@/lib/
 import { serviceAreas, services, site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/url";
 
-// Only the five known services are valid slugs; anything else 404s.
+// Only the services listed in lib/site.ts are valid slugs; anything else 404s
+// (retired services are redirected in next.config.ts instead).
 export const dynamicParams = false;
 
 export function generateStaticParams() {

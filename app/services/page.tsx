@@ -10,7 +10,7 @@ import { faqs } from "@/lib/site";
 import { getSiteUrl } from "@/lib/url";
 
 const description =
-  "Pressure washing, soft washing, roof washing, window cleaning, and gutter cleaning across Greater Birmingham — the right method matched to every surface.";
+  "Pressure washing, soft washing, roof washing, and window cleaning across Greater Birmingham — the right method matched to every surface.";
 
 export const metadata = pageMetadata({
   title: "Services",

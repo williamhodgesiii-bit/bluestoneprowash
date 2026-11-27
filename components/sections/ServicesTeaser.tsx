@@ -23,10 +23,10 @@ export function ServicesTeaser() {
           </Button>
         </div>
 
-        {/* max-sm:odd:last: — with five cards in a two-column phone grid, the
-            fifth would sit orphaned in half a row; letting it span both
-            columns keeps the block a clean rectangle. */}
-        <Stagger className="mt-6 grid grid-cols-2 gap-3 sm:mt-9 sm:grid-cols-3 lg:grid-cols-5">
+        {/* Two across on phones and tablets, four across from md up.
+            max-sm:odd:last: — if the count is ever odd, the last card spans
+            both phone columns instead of sitting orphaned in half a row. */}
+        <Stagger className="mt-6 grid grid-cols-2 gap-3 sm:mt-9 md:grid-cols-4">
           {services.map((s) => (
             <StaggerItem key={s.id} className="h-full max-sm:odd:last:col-span-2">
               <Link

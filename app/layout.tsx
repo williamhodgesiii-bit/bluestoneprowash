@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     "soft washing Birmingham AL",
     "roof cleaning Birmingham",
     "window cleaning Birmingham",
-    "gutter cleaning",
     "house washing Hoover Vestavia Mountain Brook",
     "driveway cleaning Alabama",
   ],

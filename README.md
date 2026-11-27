@@ -108,6 +108,23 @@ that this sender is wanted:
 - If a lead has already landed in spam, open it and hit **Not spam** — that trains the
   mailbox too.
 
+### Spam protection
+
+Submissions are screened in the browser before anything is sent (`lib/spam.ts`), and
+`/api/lead` re-checks before forwarding to the CRM. None of it is visible to customers:
+
+- **Two honeypots**: Web3Forms' hidden `botcheck` checkbox, plus an off-screen text box
+  (`extra_info`) that bots fill in.
+- **Speed check**: a form sent within 3 seconds of loading is bounced with a polite "press
+  the button again", which a real person can do and a bot doesn't.
+- **Sales-pitch filter**: messages with two or more marketing-pitch phrases (SEO, Skool,
+  "grow your business", AI receptionist…) get the normal thank-you screen but go nowhere.
+  One phrase alone never blocks a lead. Filtered pitches are written to the Vercel function
+  logs (`Filtered quote-form spam`), so if a customer says they never heard back, check
+  there.
+- **Service is required**: "Multiple / Not sure" covers anyone undecided; bots that only
+  fill text boxes can't submit.
+
 After a code change here, submit one live test and confirm it arrives in the inbox rather
 than spam before considering the form done.
 

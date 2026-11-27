@@ -13,7 +13,7 @@ export const site = {
   shortName: "Bluestone",
   tagline: "Pressure Washing & Exterior Cleaning in Greater Birmingham",
   description:
-    "Pressure washing, soft washing, roof cleaning, window and gutter cleaning across Greater Birmingham. Locally owned and careful with every surface.",
+    "Pressure washing, soft washing, roof cleaning, and window cleaning across Greater Birmingham. Locally owned and careful with every surface.",
   // Production domain (registered via Cloudflare Registrar, served by Vercel).
   // This is the canonical, primary host: the apex bluestoneprowash.com 308-
   // redirects to www, so www is what we declare everywhere for SEO consistency.
@@ -59,7 +59,7 @@ export const site = {
  * changed on every deploy and train search engines to ignore the signal.
  * Format: YYYY-MM-DD.
  */
-export const contentUpdated = "2026-10-13";
+export const contentUpdated = "2026-11-27";
 
 // Empty entries are hidden automatically (footer + schema sameAs).
 // `icon` keys come from components/ui/SocialIcon.tsx, not the lucide registry.
@@ -253,37 +253,6 @@ export const services: Service[] = [
       },
     ],
   },
-  {
-    id: "gutter-cleaning",
-    name: "Gutter Cleaning",
-    icon: "Shovel",
-    blurb:
-      "Full debris removal plus an exterior gutter-face brightening so your drainage works and your fascia looks new again.",
-    points: ["Debris flush & clear", "Downspout check", "Gutter-face whitening"],
-    surfaces: "Gutters · Downspouts · Fascia",
-    faqs: [
-      {
-        q: "What's included in a gutter cleaning?",
-        a: "We clear the leaves and debris out of every gutter, flush the downspouts to make sure water runs through, and clean up the mess on the ground before we leave.",
-      },
-      {
-        q: "How often should gutters be cleaned?",
-        a: "Twice a year for most homes: once in late spring after the pollen and oak tassels come down, and once in late fall after the leaves drop. If you have a lot of pine trees close to the house, you may need it more often.",
-      },
-      {
-        q: "What is gutter face brightening?",
-        a: "It's cleaning the outside of the gutters. Over time they pick up black streaks people call \"tiger stripes\" that a regular wash won't take off. We clean the gutter faces by hand so they match the rest of the house again.",
-      },
-      {
-        q: "How can I tell if my gutters are clogged?",
-        a: "Water spilling over the edge during a rain is the most obvious sign. Others are gutters that sag or pull away from the house, stains on the siding underneath, and plants growing out of the gutter.",
-      },
-      {
-        q: "What if my downspout is clogged underground?",
-        a: "We'll flush it and let you know if it still won't drain. If the clog is in the underground pipe, we'll tell you what we found so you know what needs to happen next.",
-      },
-    ],
-  },
 ];
 
 export type Transformation = {
@@ -377,19 +346,6 @@ export const transformationCategories: TransformationCategory[] = [
           "Streaks, dust, and hard-water film cleared for spot-free, see-through panes.",
         before: "/images/ba/windows-before.jpg",
         after: "/images/ba/windows-after.jpg",
-      },
-    ],
-  },
-  {
-    id: "gutter-cleaning",
-    label: "Gutter Cleaning",
-    items: [
-      {
-        title: "Gutter face brightening",
-        caption:
-          "Black streaks and grime scrubbed off the gutter face and fascia until the trim looks new again.",
-        before: "/images/ba/gutters-before.jpg",
-        after: "/images/ba/gutters-after.jpg",
       },
     ],
   },

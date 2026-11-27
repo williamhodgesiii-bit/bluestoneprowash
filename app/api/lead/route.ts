@@ -1,3 +1,5 @@
+import { spamReason } from "@/lib/spam";
+
 // Forwards quote-form leads to the CRM's lead-intake webhook.
 //
 // The browser posts here (same origin, so no CORS) and this server-side hop
@@ -24,8 +26,11 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "Invalid body" }, { status: 400 });
   }
 
-  // Spam honeypot ticked → pretend all is well, forward nothing.
-  if (body.botcheck) return Response.json({ ok: true });
+  // Spam (see lib/spam.ts) → pretend all is well, forward nothing. The browser
+  // flags what it caught; this re-runs the content checks for anything posted
+  // here directly. Filtered pitches are logged so a false positive can be found.
+  const spam = body.spam || spamReason(body);
+  if (spam === "honeypot" || body.botcheck) return Response.json({ ok: true });
 
   const lead: Record<string, string> = {};
   for (const field of FIELDS) {
@@ -34,6 +39,13 @@ export async function POST(request: Request) {
   }
   if (!lead.name && !lead.phone && !lead.email) {
     return Response.json({ ok: false, error: "Missing contact details" }, { status: 400 });
+  }
+
+  if (spam) {
+    console.info(
+      `Filtered quote-form spam (${String(spam).slice(0, 40)}): ${lead.name} <${lead.email}> ${lead.phone} | ${lead.message.slice(0, 300)}`
+    );
+    return Response.json({ ok: true, forwarded: false });
   }
 
   if (!CRM_WEBHOOK_URL) return Response.json({ ok: true, forwarded: false });

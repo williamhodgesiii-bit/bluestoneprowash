@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
     // for the photo-heavy before/after and gallery sections).
     formats: ["image/avif", "image/webp"],
   },
+  // Retired service pages. A permanent redirect keeps old links and search
+  // results landing somewhere useful while Google drops the old URL.
+  async redirects() {
+    return [{ source: "/services/gutter-cleaning", destination: "/services", permanent: true }];
+  },
 };
 
 export default nextConfig;

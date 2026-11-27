@@ -31,8 +31,6 @@ const pairs = [
   // Window cleaning
   ["window cleaning before 2.jpeg", "window cleaning after 2.jpeg", "sunroom"],
   ["window cleaning before.jpeg", "window cleaning after.jpeg", "windows"],
-  // Gutters
-  ["gutters before.jpeg", "gutters after.jpeg", "gutters"],
 ];
 
 const [tw, th] = TARGET;

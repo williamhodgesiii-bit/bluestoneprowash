@@ -68,7 +68,6 @@ export function businessNode(base: string): JsonLdNode {
       "Roof cleaning and algae removal",
       "House washing",
       "Window cleaning",
-      "Gutter cleaning",
     ],
     address: {
       "@type": "PostalAddress",

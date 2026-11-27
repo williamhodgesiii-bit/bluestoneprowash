@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "../ui/Container";
 import { Icon, type IconName } from "../ui/Icon";
 import { Button } from "../ui/Button";
 import { services, site } from "@/lib/site";
+import { HONEYPOT_FIELD, spamReason, type SpamReason } from "@/lib/spam";
 
 const contactMethods: { icon: IconName; label: string; value: string; href?: string }[] = [
   { icon: "Phone", label: "Call us", value: site.phoneDisplay, href: site.phoneHref },
@@ -24,13 +25,37 @@ const FORM_COMING_SOON: boolean = !site.web3formsKey;
 
 export function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [tooFast, setTooFast] = useState(false);
+  // When the form appeared, for the "filled in faster than a person can" check.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    setStatus("sending");
 
+    // Spam screening (lib/spam.ts). A too-fast submit gets a polite "try again"
+    // rather than a silent drop, so in the rare case it's a real person they can
+    // just press the button again. Honeypot and sales-pitch spam is shown the
+    // normal thank-you screen but goes nowhere, so the sender has no reason to
+    // retry.
+    const spam = spamReason(data, { elapsedMs: Date.now() - shownAt.current });
+    setTooFast(spam === "too-fast");
+    if (spam === "too-fast") {
+      setStatus("error");
+      return;
+    }
+    if (spam) {
+      sendLeadToCrm(data, spam);
+      setStatus("sent");
+      form.reset();
+      return;
+    }
+
+    setStatus("sending");
     sendLeadToCrm(data);
 
     try {
@@ -176,6 +201,24 @@ export function QuoteForm() {
                   autoComplete="off"
                   aria-hidden="true"
                 />
+                {/* Second honeypot: a text box parked off-screen (not display:none,
+                    which smarter bots skip). The neutral name and the
+                    password-manager ignore flags keep autofill from ever
+                    touching it for a real visitor. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor={HONEYPOT_FIELD}>Leave this field blank</label>
+                  <input
+                    id={HONEYPOT_FIELD}
+                    name={HONEYPOT_FIELD}
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    data-1p-ignore
+                    data-lpignore="true"
+                    data-bwignore
+                    data-form-type="other"
+                  />
+                </div>
                 <h3 className="text-xl font-extrabold tracking-tight text-ink">Request your quote</h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field label="Full name" name="name" required placeholder="Jane Smith" />
@@ -185,11 +228,14 @@ export function QuoteForm() {
                   <Field label="Email" name="email" type="email" required placeholder="jane@email.com" />
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="service" className="text-sm font-semibold text-ink">
-                      Service needed
+                      Service needed <span className="text-brand-600">*</span>
                     </label>
+                    {/* Required: "Multiple / Not sure" covers anyone undecided,
+                        and bots that only fill text boxes can't submit. */}
                     <select
                       id="service"
                       name="service"
+                      required
                       defaultValue=""
                       className="rounded-lg border border-steel-300 bg-steel-50 px-4 py-3 text-ink outline-none transition-colors focus:border-brand-500 focus:bg-white"
                     >
@@ -221,7 +267,9 @@ export function QuoteForm() {
 
                 {status === "error" && (
                   <p className="text-sm font-medium text-red-600">
-                    Something went wrong. Please call us at {site.phoneDisplay}.
+                    {tooFast
+                      ? "That was quick! Please check your details and press the button again."
+                      : `Something went wrong. Please call us at ${site.phoneDisplay}.`}
                   </p>
                 )}
 
@@ -276,14 +324,18 @@ export function QuoteForm() {
 // (which forwards it server-side). It never blocks or fails the visitor's
 // submission — the Web3Forms email stays the source of truth. `keepalive` lets
 // it finish even if the page navigates away.
-function sendLeadToCrm(data: Record<string, string>) {
-  if (data.botcheck) return;
+//
+// Filtered sales pitches are still posted, flagged, so the route can log them
+// (Vercel function logs) instead of forwarding — that leaves a record to check
+// if a real customer ever says they filled in the form and heard nothing.
+function sendLeadToCrm(data: Record<string, string>, spam?: SpamReason) {
+  if (spam === "honeypot") return;
   try {
     fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       keepalive: true,
-      body: JSON.stringify({ ...data, page: window.location.href }),
+      body: JSON.stringify({ ...data, page: window.location.href, ...(spam && { spam }) }),
     }).catch(() => {});
   } catch {
     // Never let the CRM copy break the form.
