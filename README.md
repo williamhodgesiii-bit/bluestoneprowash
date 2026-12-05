@@ -117,16 +117,38 @@ Submissions are screened in the browser before anything is sent (`lib/spam.ts`),
   (`extra_info`) that bots fill in.
 - **Speed check**: a form sent within 3 seconds of loading is bounced with a polite "press
   the button again", which a real person can do and a bot doesn't.
-- **Sales-pitch filter**: messages with two or more marketing-pitch phrases (SEO, Skool,
-  "grow your business", AI receptionist…) get the normal thank-you screen but go nowhere.
-  One phrase alone never blocks a lead. Filtered pitches are written to the Vercel function
-  logs (`Filtered quote-form spam`), so if a customer says they never heard back, check
-  there.
+- **Sales-pitch filter**: each message is scored on signals, and a score of 2 or more gets
+  the normal thank-you screen but goes nowhere. Phrases a homeowner essentially never writes
+  count 1 ("SEO services", "family office", "not a pitch", "AI receptionist", "grow your
+  business"…). Phrases a real customer might write count 0.5 ("I came across your website",
+  "worth a quick call", a link to their own site). So do a few non-phrase signals: a property
+  address in another state or country with no local town mentioned counts 1, a foreign or
+  impossible phone number 1 or 0.5, and a long message that never mentions the job 0.5.
+  **No single signal can block a lead**; it always takes two independent ones.
+- **Regression test**: `lib/spam.test.mjs` holds spam that must be caught (including the
+  real submissions that got past the older filter) and 44 realistic customer messages
+  written to sit near each rule's edge: out-of-state landlords, property managers with a
+  website, realtors with listing links, a customer named Seo. Run `npm test` after any
+  change to `lib/spam.ts`. When a new pitch gets through, add it to the test and make it fail
+  before changing the rules, and keep every customer case passing.
+- **Logged, briefly**: filtered pitches are written to the Vercel function logs
+  (`Filtered quote-form spam`, with the score and the signals that fired), so a wrongly
+  filtered customer can be traced to the rule to loosen. Vercel's Hobby plan keeps runtime
+  logs for **1 hour** (Pro: 1 day), so this record is short-lived unless a log drain is set up.
 - **Service is required**: "Multiple / Not sure" covers anyone undecided; bots that only
   fill text boxes can't submit.
 
 After a code change here, submit one live test and confirm it arrives in the inbox rather
 than spam before considering the form done.
+
+**What this can't stop.** The Web3Forms key is public by design, and Web3Forms' free plan only
+accepts submissions straight from the browser (server-side calls need a paid plan and an IP
+safelist), so the email can't be routed through our server for screening. A bot that posts
+directly to Web3Forms with the key skips the checks above (one that posts directly to
+`/api/lead` is still screened there before anything reaches the CRM). Leads that came through the real form always carry a `Sent from` line. If
+spam ever arrives without one, or volume climbs, the next step is Web3Forms' free hCaptcha:
+enable it as the Block Spam option in the Web3Forms dashboard and add the widget to the form.
+It costs visitors a checkbox (sometimes a puzzle), which is why it isn't on by default.
 
 ---
 

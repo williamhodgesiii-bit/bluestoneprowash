@@ -1,4 +1,4 @@
-import { spamReason } from "@/lib/spam";
+import { pitchSignals, spamReason } from "@/lib/spam";
 
 // Forwards quote-form leads to the CRM's lead-intake webhook.
 //
@@ -42,8 +42,11 @@ export async function POST(request: Request) {
   }
 
   if (spam) {
+    // The signals say which rules fired, so a wrongly filtered customer can be
+    // traced to the rule to loosen in lib/spam.ts.
+    const { score, signals } = pitchSignals(body);
     console.info(
-      `Filtered quote-form spam (${String(spam).slice(0, 40)}): ${lead.name} <${lead.email}> ${lead.phone} | ${lead.message.slice(0, 300)}`
+      `Filtered quote-form spam (${String(spam).slice(0, 40)}; score ${score}: ${signals.join(", ") || "none"}): ${lead.name} <${lead.email}> ${lead.phone} | ${lead.address} | ${lead.message.slice(0, 300)}`
     );
     return Response.json({ ok: true, forwarded: false });
   }
