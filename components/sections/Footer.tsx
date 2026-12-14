@@ -117,7 +117,15 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-5 text-[0.8rem] text-white/50 sm:flex-row sm:gap-3 sm:text-sm lg:mt-6 lg:pt-6">
-          <p>© {year} {site.name}. All rights reserved.</p>
+          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>© {year} {site.name}. All rights reserved.</span>
+            <Link href="/privacy" className="underline-offset-2 transition-colors hover:text-white hover:underline">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="underline-offset-2 transition-colors hover:text-white hover:underline">
+              Terms
+            </Link>
+          </p>
           <p className="flex items-center gap-2">
             <Icon name="MapPin" className="h-4 w-4 text-brand-400" /> Locally owned in Birmingham
           </p>

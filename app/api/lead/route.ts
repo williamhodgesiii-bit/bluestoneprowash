@@ -57,6 +57,10 @@ export async function POST(request: Request) {
     ...lead,
     source: "website-quote-form",
     page: typeof body.page === "string" ? body.page.slice(0, 500) : "",
+    // Text-message consent from the form's opt-in boxes (unticked boxes aren't
+    // sent at all). Kept with the lead as the record of consent.
+    smsConsent: body.sms_consent === "yes",
+    smsMarketingConsent: body.sms_marketing === "yes",
     submittedAt: new Date().toISOString(),
   };
 

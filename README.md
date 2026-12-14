@@ -150,6 +150,26 @@ spam ever arrives without one, or volume climbs, the next step is Web3Forms' fre
 enable it as the Block Spam option in the Web3Forms dashboard and add the widget to the form.
 It costs visitors a checkbox (sometimes a puzzle), which is why it isn't on by default.
 
+### Text-message (A2P 10DLC) compliance
+
+Carriers review the website before approving business texting. What they look for is
+already on the site; keep it intact when editing:
+
+- **Opt-in on the quote form** (`QuoteForm.tsx`): two separate checkboxes, one for quote
+  and appointment texts and one for marketing texts. Both are **never pre-ticked and never
+  required**, with the frequency / message and data rates / STOP / HELP disclosure and
+  links to the policies right beside them. Each lead's email and CRM record carries the
+  customer's choices (`smsConsent`, `smsMarketingConsent` in the CRM payload) as the
+  record of consent.
+- **`/privacy`**: the privacy policy, including the clause that text-messaging opt-in data
+  and consent are never shared with third parties. Carriers check for that wording.
+- **`/terms#sms`**: the text message terms: program description, how to opt in, frequency,
+  rates, STOP/HELP, carrier liability.
+- Both pages are linked from the footer.
+
+If the business starts sending a different kind of text, update the checkbox wording and
+the `/terms` text together so they match what was registered.
+
 ---
 
 ## Analytics

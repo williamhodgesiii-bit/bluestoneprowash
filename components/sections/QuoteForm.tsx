@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "../ui/Container";
 import { Icon, type IconName } from "../ui/Icon";
@@ -95,6 +96,10 @@ export function QuoteForm() {
             Service: service || "Not specified",
             Address: data.address?.trim() || "Not provided",
             Details: data.message?.trim() || "None given",
+            // The customer's text-message choices, kept with the lead as the
+            // record of consent (or of no consent) for A2P compliance.
+            "Texts about quote and appointments": consentLabel(data.sms_consent),
+            "Marketing texts": consentLabel(data.sms_marketing),
             "Sent from": site.url,
             // Keep the spam honeypot (only present when a bot ticks the hidden box).
             botcheck: data.botcheck,
@@ -104,7 +109,7 @@ export function QuoteForm() {
         if (!json.success) throw new Error(json.message || "Submission failed");
       } else {
         // No key configured yet → open a prefilled email so a lead is never lost.
-        const body = `Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nService: ${data.service}\nAddress: ${data.address || "(not provided)"}\n\n${data.message || ""}`;
+        const body = `Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nService: ${data.service}\nAddress: ${data.address || "(not provided)"}\nTexts about quote and appointments: ${consentLabel(data.sms_consent)}\nMarketing texts: ${consentLabel(data.sms_marketing)}\n\n${data.message || ""}`;
         const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Quote request from ${data.name}`)}&body=${encodeURIComponent(body)}`;
         window.location.href = mailto;
       }
@@ -272,6 +277,41 @@ export function QuoteForm() {
                   />
                 </div>
 
+                {/* Text-message opt-in, as carriers require for A2P 10DLC
+                    registration: never pre-ticked, never required to submit,
+                    one box per message type, and the frequency / rates /
+                    STOP / HELP disclosure plus policy links right beside
+                    them. The wording mirrors the "Text messages" section of
+                    /terms; change both together. */}
+                <fieldset className="flex flex-col gap-3 rounded-lg border border-steel-200 bg-steel-50 p-4">
+                  <legend className="sr-only">Text messages (optional)</legend>
+                  <p aria-hidden="true" className="text-sm font-semibold text-ink">
+                    Text messages <span className="font-normal text-ink-soft">(optional)</span>
+                  </p>
+                  <ConsentBox name="sms_consent">
+                    <strong className="font-semibold text-ink">Text me about my quote and appointments.</strong>{" "}
+                    I agree to receive text messages from {site.name} about my quote, scheduling,
+                    appointment reminders and service updates at the phone number above.
+                  </ConsentBox>
+                  <ConsentBox name="sms_marketing">
+                    <strong className="font-semibold text-ink">Send me occasional offers by text.</strong>{" "}
+                    I agree to receive marketing text messages from {site.name}, such as seasonal
+                    reminders and special offers, at the phone number above.
+                  </ConsentBox>
+                  <p className="text-xs leading-relaxed text-ink-soft">
+                    Consent is not a condition of purchase. Message frequency varies. Message and data
+                    rates may apply. Reply STOP to opt out or HELP for help. See our{" "}
+                    <Link href="/privacy" className="font-semibold text-brand-700 underline hover:text-brand-600">
+                      Privacy Policy
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/terms#sms" className="font-semibold text-brand-700 underline hover:text-brand-600">
+                      Terms
+                    </Link>
+                    .
+                  </p>
+                </fieldset>
+
                 {status === "error" && (
                   <p className="text-sm font-medium text-red-600">
                     {tooFast
@@ -284,7 +324,7 @@ export function QuoteForm() {
                   {status === "sending" ? "Sending…" : "Get my free quote"}
                 </Button>
                 <p className="text-center text-xs text-ink-soft">
-                  We only use your details to prepare your quote. No spam, ever.
+                  We never sell or share your details. No spam, ever.
                 </p>
                   </form>
                 </div>
@@ -347,6 +387,26 @@ function sendLeadToCrm(data: Record<string, string>, spam?: SpamReason) {
   } catch {
     // Never let the CRM copy break the form.
   }
+}
+
+// "Yes" only when the box was ticked; an unticked checkbox isn't submitted at all.
+function consentLabel(value: string | undefined) {
+  return value === "yes" ? "Yes" : "No";
+}
+
+function ConsentBox({ name, children }: { name: string; children: React.ReactNode }) {
+  return (
+    <label htmlFor={name} className="flex cursor-pointer items-start gap-3 text-[0.8rem] leading-relaxed text-ink-soft">
+      <input
+        id={name}
+        name={name}
+        type="checkbox"
+        value="yes"
+        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-brand-600"
+      />
+      <span>{children}</span>
+    </label>
+  );
 }
 
 function Field({
