@@ -49,6 +49,12 @@ export function Header() {
             Serving Greater Birmingham · {site.hours}
           </span>
           <span className="flex items-center gap-5">
+            <Link href="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-white">
+              Terms
+            </Link>
             <span className="flex items-center gap-1.5">
               <Icon name="BadgeCheck" className="h-3.5 w-3.5 text-brand-300" /> Satisfaction guaranteed
             </span>
@@ -248,6 +254,14 @@ export function Header() {
             <Button href="/contact" onClick={closeMenu}>
               Free quote
             </Button>
+          </div>
+          <div className="flex items-center justify-center gap-5 border-t border-steel-100 py-3 text-sm font-medium text-ink-soft">
+            <Link href="/privacy" onClick={closeMenu} className="touch-manipulation py-1 hover:text-brand-700">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" onClick={closeMenu} className="touch-manipulation py-1 hover:text-brand-700">
+              Terms
+            </Link>
           </div>
         </nav>
       </div>

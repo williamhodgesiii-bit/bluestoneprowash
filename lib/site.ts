@@ -6,7 +6,10 @@ import type { IconName } from "@/components/ui/Icon";
  */
 
 // E.164 form of the business number — keep phoneDisplay below in sync.
-const phone = "+12055471941";
+// This is the number registered for business texting (A2P 10DLC, Dec 2026);
+// carriers want it to be the only number on the site. The old number,
+// (205) 547-1941, is still on the truck wrap and trailer sign in some photos.
+const phone = "+12057497113";
 
 export const site = {
   name: "Bluestone Pro Wash",
@@ -21,7 +24,7 @@ export const site = {
   url: "https://www.bluestoneprowash.com",
   // Google Workspace mailbox on the business domain (MX → smtp.google.com).
   email: "info@bluestoneprowash.com",
-  phoneDisplay: "(205) 547-1941",
+  phoneDisplay: "(205) 749-7113",
   phoneE164: phone,
   phoneHref: `tel:${phone}`,
   smsHref: `sms:${phone}`,
@@ -60,6 +63,25 @@ export const site = {
  * Format: YYYY-MM-DD.
  */
 export const contentUpdated = "2026-11-27";
+
+/**
+ * Lead capture while business texting (A2P 10DLC) is being registered.
+ *
+ * The texting agency asked for every form to come off the site until the
+ * registration is approved, with their chat widget (which has its own SMS
+ * consent box) taking messages instead. Set quoteFormEnabled back to true
+ * once A2P is approved: the quote form, its spam screening and its own SMS
+ * consent boxes all come back as they were.
+ */
+export const quoteFormEnabled = false;
+
+// LeadConnector chat widget, provided by the texting agency. Loaded on every
+// page from app/layout.tsx. Set widgetId to "" to remove it.
+export const chatWidget = {
+  loaderSrc: "https://widgets.leadconnectorhq.com/loader.js",
+  resourcesUrl: "https://widgets.leadconnectorhq.com/chat-widget/loader.js",
+  widgetId: "6b1fe491f6c8128258fad7ef",
+};
 
 // Empty entries are hidden automatically (footer + schema sameAs).
 // `icon` keys come from components/ui/SocialIcon.tsx, not the lucide registry.
@@ -405,7 +427,7 @@ export const processSteps: Step[] = [
   {
     n: "01",
     title: "Reach out",
-    body: "Call, text, or send the quick form. Tell us what needs cleaning. That's it.",
+    body: "Call, text, or message us on the website. Tell us what needs cleaning. That's it.",
     icon: "PhoneCall",
   },
   {
@@ -545,7 +567,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How fast can I get a quote?",
-    a: "Most quotes are same-day. Call or text us, or send the quick form on our contact page, and we'll reply with a clear, upfront price — no obligation.",
+    a: "Most quotes are same-day. Call or text us, or message us on our website, and we'll reply with a clear, upfront price — no obligation.",
   },
   {
     q: "Are you locally owned?",

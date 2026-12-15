@@ -170,6 +170,20 @@ already on the site; keep it intact when editing:
 If the business starts sending a different kind of text, update the checkbox wording and
 the `/terms` text together so they match what was registered.
 
+**Temporary setup during registration (Dec 2026).** At the texting agency's request:
+
+- The site's only phone number is the registered texting number, set in `lib/site.ts`. The
+  old number still appears on the truck wrap and trailer sign in `team-truck.jpg`,
+  `truck-night.jpg` and `team-trailer.jpg`.
+- The agency's LeadConnector chat widget loads on every page (`chatWidget` in
+  `lib/site.ts`, rendered in `app/layout.tsx`). It has its own SMS consent box. The mobile
+  call bar is hidden while it's on, because the chat bubble sits in the same corner.
+- **No forms on the site**: `quoteFormEnabled = false` in `lib/site.ts` swaps the quote form
+  for a "send us a message" panel pointing at the chat, call and text. Once A2P is approved,
+  set it back to `true` to restore the form, its spam screening and its SMS consent boxes.
+- Privacy Policy and Terms are linked in the header (top strip on desktop, menu on phones)
+  as well as the footer.
+
 ---
 
 ## Analytics

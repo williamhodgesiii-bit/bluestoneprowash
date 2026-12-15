@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Details you give us:</strong>{" "}your name, phone number, email address, property address
-          or city, the service you&apos;re interested in, anything you write in our quote form, and your
+          or city, the service you&apos;re interested in, anything you send us through our website chat or forms, and your
           text message choices.
         </li>
         <li>
@@ -56,9 +56,9 @@ export default function PrivacyPage() {
 
       <h2 id="sms">Text messages</h2>
       <p>
-        We only text people who have agreed to receive text messages from us, for example by ticking a
-        box on our quote form. Texts about your quote and appointments and marketing texts are separate
-        choices, and neither is required to get a quote or hire us.
+        We only text people who have agreed to receive text messages from us, for example by ticking
+        the text message consent box when they contact us through our website. Agreeing is optional
+        and is never required to get a quote or hire us.
       </p>
       <p>
         Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to any
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
       <p>
         <strong>We do not sell your personal information.</strong> We share it only with service
         providers that help us run the business (website hosting, form delivery and email, customer
-        management and scheduling, text messaging, and website analytics), and only so they can provide
+        management and scheduling, website chat, text messaging, and website analytics), and only so they can provide
         that service to us. We may also disclose information when the law requires it. Text messaging
         opt-in data and consent are never shared, as described above.
       </p>

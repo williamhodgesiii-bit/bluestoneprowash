@@ -6,7 +6,8 @@ import { site } from "@/lib/site";
 // The "Text messages" section is what carriers review for text-message (A2P
 // 10DLC) registration: program description, how to opt in, frequency, rates,
 // STOP/HELP, carrier liability, and a link to the privacy policy. Keep its
-// message types in step with the checkboxes on the quote form (QuoteForm.tsx).
+// message types in step with the consent wording in the website chat widget
+// and, when it's on, the quote form's checkboxes (QuoteForm.tsx).
 
 export const metadata = pageMetadata({
   title: "Terms & Conditions",
@@ -23,8 +24,8 @@ export default function TermsPage() {
     >
       <h2 id="sms">Text messages</h2>
       <p>
-        {site.name} sends text messages to customers and to people who request a quote. There are two
-        kinds, and you choose each one separately:
+        {site.name} sends text messages to customers and to people who request a quote, only with
+        their consent. There are two kinds:
       </p>
       <ul>
         <li>
@@ -38,9 +39,10 @@ export default function TermsPage() {
 
       <h3>How to opt in</h3>
       <p>
-        Tick the matching box on our <Link href="/contact">quote form</Link>. The boxes are never ticked
-        for you, and both are optional: consent to receive text messages is not a condition of any
-        purchase, and you can get a quote without it.
+        Tick the text message consent box when you contact us through our website, for example in
+        the chat on our <Link href="/contact">contact page</Link>. The box is never ticked for you and
+        it is optional: consent to receive text messages is not a condition of any purchase, and you
+        can get a quote without it.
       </p>
 
       <h3>Frequency and cost</h3>
@@ -53,7 +55,7 @@ export default function TermsPage() {
       <p>
         Reply <strong>STOP</strong>{" "}to any message at any time (CANCEL, END, QUIT and UNSUBSCRIBE also
         work). You&apos;ll get one message confirming you&apos;re unsubscribed, and no more texts after
-        that. To start again, reply <strong>START</strong> or tick the box on our quote form.
+        that. To start again, reply <strong>START</strong>.
       </p>
 
       <h3>Help</h3>

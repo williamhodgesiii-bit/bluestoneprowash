@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
-import { site } from "@/lib/site";
+import Script from "next/script";
+import { chatWidget, site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/url";
 import { businessNode, graph, webSiteNode } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -79,9 +80,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
-        <MobileCallBar />
+        {/* The chat bubble sits bottom-right, where the mobile call bar would
+            cover it; the sticky header keeps a Call button on phones. */}
+        {!chatWidget.widgetId && <MobileCallBar />}
         <JsonLd data={siteGraph} />
         <Analytics />
+        {chatWidget.widgetId && (
+          <Script
+            id="chat-widget"
+            src={chatWidget.loaderSrc}
+            data-resources-url={chatWidget.resourcesUrl}
+            data-widget-id={chatWidget.widgetId}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

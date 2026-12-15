@@ -6,11 +6,11 @@ import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbNode, graph, webPageNode } from "@/lib/schema";
-import { site } from "@/lib/site";
+import { quoteFormEnabled, site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/url";
 
 const description =
-  "Request a free, no-obligation pressure washing quote in Greater Birmingham. Call, text, or fill out the form and we'll send a clear, upfront price, usually the same day.";
+  "Request a free, no-obligation pressure washing quote in Greater Birmingham. Call, text, or message us online and we'll send a clear, upfront price, usually the same day.";
 
 export const metadata = pageMetadata({
   title: "Get a Free Quote",
@@ -37,7 +37,9 @@ export default function ContactPage() {
       <PageHero
         kicker="Free quote"
         title="Let's get your place cleaned up"
-        intro="The fastest way to a price is to call or text. Prefer to type it out? Use the form below and we'll get right back to you, usually the same day."
+        intro={`The fastest way to a price is to call or text. Prefer to type it out? ${
+          quoteFormEnabled ? "Use the form below" : "Message us using the chat button"
+        } and we'll get right back to you, usually the same day.`}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <a

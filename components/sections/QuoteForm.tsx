@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Container } from "../ui/Container";
 import { Icon, type IconName } from "../ui/Icon";
 import { Button } from "../ui/Button";
-import { services, site } from "@/lib/site";
+import { quoteFormEnabled, services, site } from "@/lib/site";
 import { HONEYPOT_FIELD, spamReason, type SpamReason } from "@/lib/spam";
 
 const contactMethods: { icon: IconName; label: string; value: string; href?: string }[] = [
@@ -164,7 +164,9 @@ export function QuoteForm() {
 
           {/* Right: the form */}
           <div className="relative bg-white p-6 text-ink sm:p-10 lg:col-span-7">
-            {status === "sent" ? (
+            {!quoteFormEnabled ? (
+              <MessageUsPanel />
+            ) : status === "sent" ? (
               <div className="flex h-full min-h-[420px] flex-col items-center justify-center text-center">
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-brand-50 text-brand-600">
                   <Icon name="BadgeCheck" className="h-8 w-8" />
@@ -387,6 +389,31 @@ function sendLeadToCrm(data: Record<string, string>, spam?: SpamReason) {
   } catch {
     // Never let the CRM copy break the form.
   }
+}
+
+// Stands in for the form while forms are off the site (quoteFormEnabled in
+// lib/site.ts): the chat widget, which every page loads, takes messages instead.
+function MessageUsPanel() {
+  return (
+    <div className="flex h-full min-h-[320px] flex-col justify-center">
+      <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600">
+        <Icon name="MessageSquare" className="h-6 w-6" />
+      </span>
+      <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-ink">Send us a message</h3>
+      <p className="mt-2 max-w-md leading-relaxed text-ink-soft">
+        Tap the chat button in the bottom corner of your screen and tell us what needs cleaning.
+        We&apos;ll get back to you with a free quote, usually the same day.
+      </p>
+      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+        <Button href={site.phoneHref} iconLeft="Phone">
+          Call {site.phoneDisplay}
+        </Button>
+        <Button href={site.smsHref} variant="outline" iconLeft="MessageSquare">
+          Text us
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 // "Yes" only when the box was ticked; an unticked checkbox isn't submitted at all.
