@@ -181,6 +181,12 @@ the `/terms` text together so they match what was registered.
 - **No forms on the site**: `quoteFormEnabled = false` in `lib/site.ts` swaps the quote form
   for a "send us a message" panel pointing at the chat, call and text. Once A2P is approved,
   set it back to `true` to restore the form, its spam screening and its SMS consent boxes.
+- **Every quote and contact link opens the chat** instead of going to the contact page
+  (`components/ChatLinks.tsx`, on while `contactOpensChat` in `lib/site.ts` is true). That
+  covers the "Get a free quote" buttons, "Contact" in the menu and the smaller quote links.
+  If the chat hasn't loaded or doesn't open, the link goes to the contact page as before.
+  The contact page also gets a "Chat with us" button once the chat is ready. This switches
+  off on its own when `quoteFormEnabled` goes back to `true`.
 - Privacy Policy and Terms are linked in the header (top strip on desktop, menu on phones)
   as well as the footer.
 

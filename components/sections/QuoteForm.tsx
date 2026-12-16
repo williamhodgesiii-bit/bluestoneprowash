@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Container } from "../ui/Container";
 import { Icon, type IconName } from "../ui/Icon";
 import { Button } from "../ui/Button";
 import { quoteFormEnabled, services, site } from "@/lib/site";
 import { HONEYPOT_FIELD, spamReason, type SpamReason } from "@/lib/spam";
+import { chatReady, openChat, subscribeChatReady } from "@/lib/chat";
 
 const contactMethods: { icon: IconName; label: string; value: string; href?: string }[] = [
   { icon: "Phone", label: "Call us", value: site.phoneDisplay, href: site.phoneHref },
@@ -394,6 +395,9 @@ function sendLeadToCrm(data: Record<string, string>, spam?: SpamReason) {
 // Stands in for the form while forms are off the site (quoteFormEnabled in
 // lib/site.ts): the chat widget, which every page loads, takes messages instead.
 function MessageUsPanel() {
+  // The chat loads after the page, so its button appears once it can open it.
+  const canChat = useSyncExternalStore(subscribeChatReady, chatReady, () => false);
+
   return (
     <div className="flex h-full min-h-[320px] flex-col justify-center">
       <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600">
@@ -404,13 +408,18 @@ function MessageUsPanel() {
         Tap the chat button in the bottom corner of your screen and tell us what needs cleaning.
         We&apos;ll get back to you with a free quote, usually the same day.
       </p>
-      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
         <Button href={site.phoneHref} iconLeft="Phone">
           Call {site.phoneDisplay}
         </Button>
         <Button href={site.smsHref} variant="outline" iconLeft="MessageSquare">
           Text us
         </Button>
+        {canChat && (
+          <Button type="button" variant="outline" iconLeft="MessageCircle" onClick={() => openChat()}>
+            Chat with us
+          </Button>
+        )}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
 import Script from "next/script";
-import { chatWidget, site } from "@/lib/site";
+import { chatWidget, contactOpensChat, site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/url";
 import { businessNode, graph, webSiteNode } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -9,6 +9,7 @@ import { Analytics } from "@/components/analytics/Analytics";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { MobileCallBar } from "@/components/sections/MobileCallBar";
+import { ChatLinks } from "@/components/ChatLinks";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             strategy="afterInteractive"
           />
         )}
+        {contactOpensChat && <ChatLinks />}
       </body>
     </html>
   );

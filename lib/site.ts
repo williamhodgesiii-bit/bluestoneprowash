@@ -83,6 +83,10 @@ export const chatWidget = {
   widgetId: "6b1fe491f6c8128258fad7ef",
 };
 
+// While the form is off, every "free quote" and contact link opens the chat
+// instead of going to the contact page (components/ChatLinks.tsx).
+export const contactOpensChat = !quoteFormEnabled && Boolean(chatWidget.widgetId);
+
 // Empty entries are hidden automatically (footer + schema sameAs).
 // `icon` keys come from components/ui/SocialIcon.tsx, not the lucide registry.
 export const socials: { label: string; icon: string; href: string }[] = [
