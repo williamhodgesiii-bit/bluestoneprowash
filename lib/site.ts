@@ -80,7 +80,7 @@ export const quoteFormEnabled = false;
 export const chatWidget = {
   loaderSrc: "https://widgets.leadconnectorhq.com/loader.js",
   resourcesUrl: "https://widgets.leadconnectorhq.com/chat-widget/loader.js",
-  widgetId: "6b1fe491f6c8128258fad7ef",
+  widgetId: "6b2a7735cb54b82e9b5f3594",
 };
 
 // While the form is off, every "free quote" and contact link opens the chat
