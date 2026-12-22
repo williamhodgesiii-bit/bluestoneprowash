@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { chatWidget, contactOpensChat, site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/url";
@@ -12,15 +12,20 @@ import { MobileCallBar } from "@/components/sections/MobileCallBar";
 import { ChatLinks } from "@/components/ChatLinks";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
+// Fonts are served from the site itself (app/fonts) rather than fetched from
+// Google at build time: Google sometimes answers with font links this version
+// of Next.js can't handle, which fails the deploy. Latin set only, which covers
+// every character on the site.
+const archivo = localFont({
+  src: "./fonts/archivo-latin.woff2",
+  weight: "600 900",
   variable: "--font-archivo",
-  weight: ["600", "700", "800", "900"],
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
